@@ -1,0 +1,14 @@
+Coloca aquí los siguientes JARs:
+
+1. jakarta.servlet-api-6.0.0.jar
+   Descarga: https://repo1.maven.org/maven2/jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar
+
+2. mysql-connector-j-8.3.0.jar
+   Descarga: https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.3.0/mysql-connector-j-8.3.0.jar
+
+Si usas Maven (pom.xml), NO necesitas estos JARs en /lib.
+Maven los descarga automáticamente con: mvn compile
+
+Si usas IntelliJ sin Maven:
+  - File → Project Structure → Libraries → + → Java → selecciona los JARs
+  - Marca jakarta.servlet-api como "Provided" (no se incluye en el WAR)

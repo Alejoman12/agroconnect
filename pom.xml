@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.agroconnect</groupId>
+    <artifactId>agroconnect-pos</artifactId>
+    <version>1.0.0</version>
+    <packaging>war</packaging>
+    <name>AgroConnect POS</name>
+    <description>Sistema POS Agrícola - Jakarta EE / Tomcat 10</description>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Versión de Tomcat objetivo -->
+        <tomcat.version>10.1</tomcat.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- ═══════════════════════════════════════════════════
+             Jakarta Servlet API 6.0 — Tomcat 10.1
+             scope=provided: Tomcat ya la incluye en su lib/
+             ═══════════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════════
+             Jakarta JSP API 3.1 — scope=provided
+             ═══════════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp</groupId>
+            <artifactId>jakarta.servlet.jsp-api</artifactId>
+            <version>3.1.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- ═══════════════════════════════════════════════════
+             MySQL Connector/J 8.x
+             scope=runtime: no se usa en compilación, solo deploy
+             ═══════════════════════════════════════════════════ -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.3.0</version>
+            <scope>runtime</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <finalName>agroconnect</finalName>
+
+        <plugins>
+
+            <!-- ═══════════════════════════════════════
+                 Compilador Java 17
+                 ═══════════════════════════════════════ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.12.1</version>
+                <configuration>
+                    <source>17</source>
+                    <target>17</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- ═══════════════════════════════════════
+                 WAR plugin — excluye web.xml duplicado
+                 ═══════════════════════════════════════ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <warSourceDirectory>src/main/webapp</warSourceDirectory>
+                    <failOnMissingWebXml>true</failOnMissingWebXml>
+                    <!-- El WAR final se llama agroconnect.war -->
+                    <warName>agroconnect</warName>
+                </configuration>
+            </plugin>
+
+            <!-- ═══════════════════════════════════════
+                 Tomcat 10 Maven plugin (despliegue directo)
+                 Uso: mvn tomcat10:run
+                 ═══════════════════════════════════════ -->
+
+
+        </plugins>
+    </build>
+
+</project>

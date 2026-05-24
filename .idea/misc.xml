@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="FrameworkDetectionExcludesConfiguration">
+    <type id="web" />
+  </component>
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="openjdk-25" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/target/classes" />
+  </component>
+  <component name="WebFacetsManager">
+    <WebFacet version="1" name="Web" module="agroconnect-pos">
+      <deploymentDescriptor version="6.0" url="file://$PROJECT_DIR$/src/main/webapp/WEB-INF/web.xml" />
+      <webroots>
+        <root url="file://$PROJECT_DIR$/src/main/webapp" relative="/" />
+      </webroots>
+    </WebFacet>
+  </component>
+</project>

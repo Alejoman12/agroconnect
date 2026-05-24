@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="false">
+    <output url="file://$MODULE_DIR$/target/classes" />
+    <output-test url="file://$MODULE_DIR$/target/test-classes" />
+    <exclude-output />
+
+    <content url="file://$MODULE_DIR$">
+      <!-- ✅ Sources Root: donde IntelliJ busca los .java -->
+      <sourceFolder
+        url="file://$MODULE_DIR$/src/main/java"
+        isTestSource="false" />
+
+      <!-- ✅ Resources Root -->
+      <sourceFolder
+        url="file://$MODULE_DIR$/src/main/resources"
+        type="java-resource" />
+
+      <!-- Excluir carpeta de compilados -->
+      <excludeFolder url="file://$MODULE_DIR$/target" />
+    </content>
+
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+
+    <!-- Jakarta Servlet API 6.0 (scope: provided por Tomcat) -->
+    <orderEntry
+      type="module-library"
+      scope="PROVIDED">
+      <library name="jakarta.servlet-api-6.0.0">
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/lib/jakarta.servlet-api-6.0.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+
+    <!-- MySQL Connector/J -->
+    <orderEntry type="module-library">
+      <library name="mysql-connector-j">
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/lib/mysql-connector-j-8.3.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+
+  </component>
+</module>
